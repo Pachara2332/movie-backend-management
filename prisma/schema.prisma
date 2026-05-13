@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MovieRating {
+  G
+  PG
+  M
+  MA
+  R
+}
+
+enum UserRole {
+  MANAGER
+  TEAMLEADER
+  FLOORSTAFF
+}
+
+model Movie {
+  id           Int         @id @default(autoincrement())
+  title        String
+  yearReleased Int
+  rating       MovieRating
+  imageUrl     String?
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  username     String   @unique
+  passwordHash String
+  role         UserRole
+
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
