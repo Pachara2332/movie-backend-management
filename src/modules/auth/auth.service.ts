@@ -78,7 +78,7 @@ export const login = async (username: string, password: string) => {
   };
 };
 
-export const register = async (username: string, password: string, role: UserRole) => {
+export const register = async (username: string, password: string) => {
   const normalizedUsername = username.trim().toLowerCase();
   const existingUser = await authRepository.getUserByUsername(normalizedUsername);
 
@@ -90,7 +90,7 @@ export const register = async (username: string, password: string, role: UserRol
   const newUser = await authRepository.createUser({
     username: normalizedUsername,
     passwordHash,
-    role,
+    role: UserRole.FLOORSTAFF,
   });
 
   return {

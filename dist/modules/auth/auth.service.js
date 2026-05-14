@@ -104,7 +104,7 @@ const login = (username, password) => __awaiter(void 0, void 0, void 0, function
     };
 });
 exports.login = login;
-const register = (username, password, role) => __awaiter(void 0, void 0, void 0, function* () {
+const register = (username, password) => __awaiter(void 0, void 0, void 0, function* () {
     const normalizedUsername = username.trim().toLowerCase();
     const existingUser = yield authRepository.getUserByUsername(normalizedUsername);
     if (existingUser) {
@@ -114,7 +114,7 @@ const register = (username, password, role) => __awaiter(void 0, void 0, void 0,
     const newUser = yield authRepository.createUser({
         username: normalizedUsername,
         passwordHash,
-        role,
+        role: client_1.UserRole.FLOORSTAFF,
     });
     return {
         token: signToken(newUser),

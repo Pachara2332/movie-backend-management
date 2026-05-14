@@ -19,7 +19,7 @@ const parseRegisterInput = (body) => {
     const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     const password = typeof body.password === "string" ? body.password : "";
     const confirmPassword = typeof body.confirmPassword === "string" ? body.confirmPassword : "";
-    const role = typeof body.role === "string" ? body.role : "";
+    const role = typeof body.role === "string" ? body.role.trim() : "";
     if (!username) {
         throw new appError_1.AppError(400, "Username is required");
     }
@@ -35,9 +35,9 @@ const parseRegisterInput = (body) => {
     if (password !== confirmPassword) {
         throw new appError_1.AppError(400, "Passwords do not match");
     }
-    if (!Object.values(client_1.UserRole).includes(role)) {
-        throw new appError_1.AppError(400, "Role is required");
+    if (role && role !== client_1.UserRole.FLOORSTAFF) {
+        throw new appError_1.AppError(400, "Users can only register as FLOORSTAFF");
     }
-    return { username, password, role: role };
+    return { username, password, role: client_1.UserRole.FLOORSTAFF };
 };
 exports.parseRegisterInput = parseRegisterInput;

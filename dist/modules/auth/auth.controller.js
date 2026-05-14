@@ -58,7 +58,7 @@ exports.login = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(void 0,
 }));
 exports.register = (0, asyncHandler_1.asyncHandler)((req, res) => __awaiter(void 0, void 0, void 0, function* () {
     const credentials = (0, auth_validator_1.parseRegisterInput)(req.body);
-    const result = yield authService.register(credentials.username, credentials.password, credentials.role);
+    const result = yield authService.register(credentials.username, credentials.password);
     setAuthCookie(res, result.token);
     res.status(201).json({ user: result.user });
 }));

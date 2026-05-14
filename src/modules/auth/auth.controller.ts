@@ -24,11 +24,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
 
 export const register = asyncHandler(async (req: Request, res: Response) => {
   const credentials = parseRegisterInput(req.body);
-  const result = await authService.register(
-    credentials.username,
-    credentials.password,
-    credentials.role
-  );
+  const result = await authService.register(credentials.username, credentials.password);
 
   setAuthCookie(res, result.token);
 
